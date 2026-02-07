@@ -1,0 +1,121 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#ffd166;
+  --muted:#9aa4b2;
+}
+
+
+/* make background cover full viewport with no outer padding */
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0}
+.login-container{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg,#071022 0%, #0f1830 100%);
+  background-size:cover;
+  background-position:center;
+  padding:0; /* remove outer padding so background fills edge-to-edge */
+  flex-direction:column;
+  position:relative;
+}
+
+/* place the cat fixed at the top of the page */
+.cat{ position:absolute; top:28px; left:50%; transform:translateX(-50%); box-shadow:none; z-index:5 }
+
+.login-container form{
+  background: rgba(255,255,255,0.02);
+  padding:28px; /* even padding on all sides */
+  border-radius:8px;
+  color:#fff;
+  width:360px;
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.04);
+  position:relative;
+  margin-top:120px; /* leave space for cat at top within page flow */
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow: visible;
+}
+
+  .login-container h2{margin:12px 0 8px 0;text-align:center}
+
+  .input-field{width:100%;height:42px;padding:10px 12px;margin:12px 0;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#fff;display:block}
+.login-container button{margin-top:14px;padding:10px 14px;border-radius:6px;border:none;background:var(--accent);color:#111;font-weight:600;cursor:pointer;width:100%}
+
+/* Cat animation block above form */
+.cat{
+  width:120px;height:120px;border-radius:20px;background:linear-gradient(180deg,#fff 0%, #fffbf7 100%);
+  display:flex;align-items:center;justify-content:center;transform-origin:center center;
+}
+
+/* face */
+.cat::before{content:"";width:86px;height:86px;background:#ffdca8;border-radius:50%;display:block;position:relative}
+
+/* eyes - two small circles using pseudo elements */
+.cat::after{content:"";position:absolute;top:24px;left:50%;width:86px;height:86px;transform:translateX(-50%);pointer-events:none}
+.cat .eye-left, .cat .eye-right{position:absolute;width:12px;height:12px;background:#111;border-radius:50%;top:40px}
+.cat .eye-left{left:38px}
+.cat .eye-right{left:62px}
+
+/* create inner whites for eyes */
+.cat .eye-left::after, .cat .eye-right::after{content:"";display:block;width:6px;height:6px;background:#fff;border-radius:50%;position:relative;top:2px;left:2px}
+
+/* paw that will cover eyes */
+
+.cat .paw{position:absolute;width:86px;height:42px;background:linear-gradient(180deg,#ffdca8,#f0c28a);border-radius:50px;top:6px;left:18px;transform-origin:center;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .18s linear}
+
+
+/* hide eyes animation (used when checkbox is checked) */
+.cat.hide-eyes .eye-left, .cat.hide-eyes .eye-right{transform:scaleY(0);opacity:0}
+
+/* remove paw movement; use eye animation instead */
+.cat .paw{opacity:0}
+
+/* breathing animation */
+
+@keyframes cat-breathe{
+  0%{transform:scale(0.995)}
+  50%{transform:scale(1.01)}
+  100%{transform:scale(0.995)}
+}
+.cat{animation:none}
+
+/* eyes transition */
+.cat .eye-left, .cat .eye-right{transition:opacity .18s linear, transform .18s linear}
+
+/* small ears */
+.cat .ear{position:absolute;width:22px;height:20px;background:#ffdca8;top:6px;border-radius:6px}
+.cat .ear.left{left:18px;transform:rotate(-18deg)}
+.cat .ear.right{right:18px;transform:rotate(18deg)}
+
+/* helper for layout when cat is present (removed extra padding) */
+
+/* eye-toggle button */
+/* password input with inline eye button */
+.password-wrap{width:100%;margin:12px 0;position:relative}
+.password-wrap .input-field{width:100%;padding-right:56px}
+.password-wrap .eye-btn{position:absolute;right:8px;top:50%;transform:translateY(calc(-50% - 12px));background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:0;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:6px;z-index:3}
+.password-wrap .eye-btn svg{width:18px;height:18px}
+.password-wrap .eye-btn:hover{color:var(--accent)}
+
+/* ensure html/body fill viewport so background covers */
+/* (html/body root height set above) */
+
+/* subtle focus */
+.login-container input:focus{outline:none;box-shadow:0 0 0 3px rgba(255,209,102,0.08);border-color:rgba(255,209,102,0.18)}
+
+/* small links */
+.login-container p{font-size:14px;color:var(--muted);margin:10px 0}
+.login-container p span{color:#7cc0ff}
+
+/* checkbox label and layout: put checkbox+label on its own line */
+.login-container label{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--muted)}
+
+.login-container label input{width:auto;margin:0}
+
